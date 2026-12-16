@@ -190,6 +190,11 @@ public abstract class CommonHFSCatalogNodeID {
             return new HFSPlusImplementation(
                     new HFSCatalogNodeID((int) (toLong() + value)));
         }
+
+        @Override
+        public String toString() {
+            return(String.valueOf(this.fileID));
+        }
     }
 
     public static class HFSImplementation extends CommonHFSCatalogNodeID {
@@ -256,6 +261,11 @@ public abstract class CommonHFSCatalogNodeID {
             }
 
             return new HFSImplementation((int) (toLong() + value));
+        }
+
+        @Override
+        public String toString() {
+            return(String.valueOf(this.filFlNum));
         }
     }
 }
