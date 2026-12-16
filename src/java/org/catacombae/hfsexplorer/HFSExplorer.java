@@ -457,9 +457,9 @@ public class HFSExplorer {
 		    CommonHFSCatalogFileRecord catFileRec =
                             (CommonHFSCatalogFileRecord) rec;
                     CommonHFSCatalogFile catFile = catFileRec.getData();
-
+			
 		    println("  [" + catFile.getFileID() + "] \"" +
-                            rec.getKey().getNodeName() + "\" (" +
+                            fsView.decodeString(rec.getKey().getNodeName()) + "\" (" +
                             catFile.getDataFork() .getLogicalSize() + " B)");
 
 		    if(!atLeastOneNonThreadEntryFound)
@@ -471,7 +471,7 @@ public class HFSExplorer {
                     CommonHFSCatalogFolder catFolder = catFolderRec.getData();
 
 		    println("  [" + catFolder.getFolderID() + "] \"" +
-                            catFolderRec.getKey().getNodeName() + "/\"");
+                            fsView.decodeString(catFolderRec.getKey().getNodeName()) + "/\"");
 
 		    if(!atLeastOneNonThreadEntryFound)
 			atLeastOneNonThreadEntryFound = true;
@@ -795,7 +795,7 @@ public class HFSExplorer {
 
 	println("Most fragmented files: ");
 	for(Pair<CommonHFSCatalogLeafRecord, Integer> phi : mostFragmentedList) {
-            println(phi.getB() + " - \"" + phi.getA().getKey().getNodeName() +
+            println(phi.getB() + " - \"" + fsView.decodeString(phi.getA().getKey().getNodeName()) +
                     "\"");
 	}
     }
@@ -833,7 +833,7 @@ public class HFSExplorer {
 	    else if(rec instanceof CommonHFSCatalogFolderRecord) {
 		CommonHFSCatalogFolder catFolder =
                         ((CommonHFSCatalogFolderRecord)rec).getData();
-		if(verbose) println("  Processing folder \"" + rec.getKey().getNodeName().toString() + "\"");
+		if(verbose) println("  Processing folder \"" + fsView.decodeString(rec.getKey().getNodeName()) + "\"");
 		else print(".");
 		recursiveFragmentSearch(fsView, rec, mostFragmentedList, listMaxLength, verbose);
 	    }

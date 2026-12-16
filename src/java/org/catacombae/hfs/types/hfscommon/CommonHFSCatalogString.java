@@ -85,6 +85,12 @@ public abstract class CommonHFSCatalogString {
         public byte[] getStructBytes() {
             return nodeName.getBytes();
         }
+
+        @Override
+        public String toString() {
+            return this.nodeName.toString();
+        }
+
     }
 
     public static class HFSImplementation extends CommonHFSCatalogString {
@@ -102,6 +108,11 @@ public abstract class CommonHFSCatalogString {
         @Override
         public byte[] getStructBytes() {
             return Util.createCopy(ckrCName);
+        }
+
+        @Override
+        public String toString() {
+            return this.ckrCName.toString();
         }
     }
 }
